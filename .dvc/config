@@ -1,0 +1,4 @@
+[core]
+    remote = wineaccount
+['remote "wineaccount"']
+    url = s3://mlops-demo-dvc-meka-bucket

@@ -12,9 +12,9 @@ from sklearn.metrics import mean_squared_error, r2_score
 
 def parse_args():
     p = argparse.ArgumentParser("Simple MLflow demo (wine prediction)")
-    p.add_argument("--csv", default="data/wine_sample.csv", help="Path to CSV (default: data/wine_sample.csv)")
+    p.add_argument("--csv", default="wine_prediction/data/wine_sample.csv", help="Path to CSV (default: wine_prediction/data/wine_sample.csv)")
     p.add_argument("--target", default="quality", help="Target column name (default: quality)")
-    p.add_argument("--experiment", default="wine-prediction", help="MLflow experiment name")
+    p.add_argument("--experiment", default="wine-prediction-demo", help="MLflow experiment name")
     p.add_argument("--run", default="run-2", help="MLflow run name")
     p.add_argument("--n-estimators", type=int, default=50, help="RandomForest n_estimators (default: 50)")
     p.add_argument("--max-depth", type=int, default=5, help="RandomForest max_depth (default: 5)")
@@ -26,7 +26,7 @@ def main():
     args = parse_args()
 
     #Set Mflow tracking URI
-    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:7006")
+    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:7004")
     mlflow.set_tracking_uri(tracking_uri)                                                                               
     mlflow.set_experiment(args.experiment)
 
@@ -36,7 +36,8 @@ def main():
     df=pd.read_csv(args.csv)
 
     if args.target not in df.columns:
-        raise SystemExit(f"Target column '{args.target}' not found in CSV")
+        raise SystemExit(f"Target column '{args.target}' not found in CSV. Columns: {list(df.columns)}")
+
     
     # prepare data
     X = df.drop(columns=[args.target])
@@ -72,9 +73,9 @@ def main():
         r2= float(r2_score(y_test, preds))
 
         # log metrics
-        mlflow.log_metric("rmse", float(rmse))
+        mlflow.log_metric("mse", float(mse))
         mlflow.log_metric("rmse",rmse)
         mlflow.log_metric("r2", r2)
 
-        if __name__ == "__main__":
-            main()
+if __name__ == "__main__":
+    main()

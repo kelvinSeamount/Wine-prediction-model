@@ -94,3 +94,8 @@ python train.py
 - [ ] Add feature engineering pipeline
 - [ ] Create inference API (FastAPI)
 - [ ] Add model performance alerting
+
+
+Please refer to the below document for installation guide
+
+https://community-charts.github.io/docs/charts/mlflow/postgresql-backend-installation
